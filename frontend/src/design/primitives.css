@@ -1,0 +1,106 @@
+/* Base components. Every colour here is a token from tokens.css. */
+
+.ll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 10px 16px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+.ll-btn.sm { padding: 6px 11px; font-size: var(--step--1); box-shadow: var(--shadow-sm); }
+.ll-btn.full { width: 100%; }
+.ll-btn:hover { background: var(--yellow-soft); }
+.ll-btn:active { transform: translate(2px, 2px); box-shadow: var(--shadow-press); }
+.ll-btn.secondary { background: var(--white); }
+.ll-btn.quiet { background: transparent; box-shadow: none; border-color: var(--ink-12); }
+.ll-btn.danger { background: var(--crimson); color: var(--white); }
+.ll-btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; transform: none; }
+
+.ll-panel {
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--s4);
+  background: var(--white);
+  position: relative;
+}
+.ll-panel.paper { background: var(--paper); }
+.ll-panel.ink { background: var(--ink); color: var(--yellow); }
+.ll-panel.ink a, .ll-panel.ink .ll-hash { color: var(--yellow); }
+.ll-panel.yellow { background: var(--yellow-soft); }
+.ll-panel-label {
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border-bottom: var(--border);
+  padding-bottom: var(--s2);
+  margin-bottom: var(--s3);
+}
+
+.ll-stamp {
+  display: inline-block;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ll-stamp.mint { color: var(--ink); background: var(--mint); }
+.ll-stamp.crimson { color: var(--white); background: var(--crimson); border-color: var(--crimson); }
+.ll-stamp.yellow { color: var(--ink); background: var(--yellow); }
+.ll-stamp.ink { color: var(--yellow); background: var(--ink); }
+.ll-stamp.orange { color: var(--ink); background: var(--orange); }
+
+.ll-field { display: flex; flex-direction: column; gap: var(--s1); }
+.ll-field-label {
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+.ll-field input, .ll-field select, .ll-field textarea {
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  padding: 9px 11px;
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  box-shadow: var(--shadow-sm);
+}
+.ll-field-hint { font-size: var(--step--1); color: var(--ink-70); }
+
+.ll-hash { letter-spacing: 0.02em; }
+
+.ll-money { font-weight: 600; }
+.ll-money.credit { color: var(--ink); }
+.ll-money.debit { color: var(--crimson); }
+.ll-money.plain { color: var(--ink); }
+
+.ll-tally { display: inline-flex; gap: 3px; align-items: center; }
+.ll-tally .mark { width: 3px; height: 16px; background: var(--ink); display: inline-block; }
+.ll-tally .mark.five { position: relative; }
+.ll-tally .mark.five::after {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 7px;
+  width: 13px;
+  height: 3px;
+  background: var(--orange);
+  transform: rotate(-18deg);
+}

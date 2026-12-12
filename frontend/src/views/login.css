@@ -1,0 +1,70 @@
+.login-page {
+  /* Own the whole viewport while signed out: the old dark shell rules are
+     still in styles.css until the four screens are restyled, and the login
+     screen must not inherit any of them. */
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: var(--s5) var(--s4);
+  background-color: var(--paper);
+  background-image: var(--rule);
+  color: var(--ink);
+}
+.login-page h1,
+.login-page h2,
+.login-page p,
+.login-page span,
+.login-page label,
+.login-page input { color: var(--ink); }
+
+.login-cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: var(--s6);
+  width: min(1080px, 100%);
+  background: var(--yellow);
+  border: var(--border-thick);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: var(--s6) var(--s5) var(--s6) calc(var(--s5) + 18px);
+}
+.login-spine {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 18px;
+  background: var(--ink); border-right: 3px solid var(--ink);
+}
+.login-kicker {
+  margin: 0 0 var(--s2);
+  font-family: var(--font-mono); font-size: var(--step--1);
+  text-transform: uppercase; letter-spacing: 0.16em;
+}
+.login-cover-text h1 {
+  font-size: clamp(44px, 7vw, 76px); line-height: 0.92;
+  text-transform: uppercase; letter-spacing: -0.03em;
+}
+.login-tagline { max-width: 34ch; margin: var(--s3) 0 var(--s4); font-size: var(--step-1); }
+.login-stamps { display: flex; gap: var(--s2); flex-wrap: wrap; }
+
+.login-card {
+  background: var(--white); border: var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: var(--s4);
+  display: grid; gap: var(--s3); align-content: start;
+}
+.login-card h2 {
+  font-size: var(--step-2); text-transform: uppercase; letter-spacing: 0.02em;
+  border-bottom: var(--border); padding-bottom: var(--s2);
+}
+.login-notice { margin: 0; border-left: 4px solid var(--orange); padding-left: var(--s2); font-size: var(--step--1); }
+.login-error { margin: 0; color: var(--crimson); font-weight: 700; font-size: var(--step--1); }
+.login-help {
+  margin: 0; font-size: var(--step--1); color: var(--ink-70);
+  border-top: 1px dashed var(--ink-12); padding-top: var(--s2);
+}
+
+@media (max-width: 860px) {
+  .login-cover { grid-template-columns: 1fr; padding: var(--s5) var(--s4); }
+  .login-cover-text h1 { font-size: clamp(38px, 12vw, 56px); }
+}

@@ -14,6 +14,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
+COPY alembic.ini ./
+COPY migrations ./migrations
 COPY --from=ui /ui/dist ./frontend/dist
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=3s --retries=5 \

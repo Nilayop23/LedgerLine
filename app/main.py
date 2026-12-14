@@ -60,6 +60,11 @@ def _bootstrap_schema() -> None:
 _bootstrap_schema()
 
 DEMO_MODE = os.environ.get("DEMO_MODE", "1") != "0"
+if DEMO_MODE and os.environ.get("SEED_ON_START") == "1":
+    if not os.environ.get("DEMO_PASSWORD"):
+        raise RuntimeError("Set DEMO_PASSWORD before seeding demo accounts")
+    with SessionLocal() as session:
+        demo.seed(session)
 
 app = FastAPI(title="Ledgerline", version="0.6.0")
 app.add_exception_handler(HTTPException, errors.http_exception_handler)

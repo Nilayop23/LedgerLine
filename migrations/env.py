@@ -16,7 +16,7 @@ if config.config_file_name is not None:
 
 # Ledgerline: the app's metadata is the single source of truth.
 from app import models  # noqa: F401  (registers the tables)
-from app.db import Base
+from app.db import Base, DATABASE_URL
 
 target_metadata = Base.metadata
 
@@ -29,11 +29,10 @@ target_metadata = Base.metadata
 def _url() -> str:
     """Explicit configuration wins; otherwise DATABASE_URL, so the same
     migrations run on SQLite and on PostgreSQL."""
-    import os
     configured = config.get_main_option("sqlalchemy.url") or ""
     if configured and not configured.startswith("driver://"):
         return configured
-    return os.environ.get("DATABASE_URL", configured)
+    return DATABASE_URL
 
 
 def run_migrations_offline() -> None:
